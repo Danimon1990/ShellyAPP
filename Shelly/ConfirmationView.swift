@@ -4,6 +4,7 @@ import PDFKit
 struct ConfirmationView: View {
     @Binding var selectedItems: [ChecklistItem]
     @Binding var showConfirmationView: Bool
+    var subcategories: [Subcategory] // Pass subcategories to include grouping
     @State private var showSaveConfirmation = false
 
     var body: some View {
@@ -11,80 +12,92 @@ struct ConfirmationView: View {
             Text("Selected Items Summary")
                 .font(.title)
                 .padding(.top)
-            
+
             ScrollView {
-                ForEach(selectedItems) { item in
-                    VStack(alignment: .leading, spacing: 5) {
-                        if item.type == .checkbox && item.isSelected {
-                            Text("• \(item.name)")
+                ForEach(subcategories) { subcategory in
+                    // Filter to only include selected items or those with notes
+                    let itemsInSubcategory = subcategory.items.filter { $0.isSelected || !$0.notes.isEmpty }
+                    if !itemsInSubcategory.isEmpty {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(subcategory.name)
+                                .font(.headline)
+                                .padding(.bottom, 5)
+                            ForEach(itemsInSubcategory) { item in
+                                VStack(alignment: .leading, spacing: 5) {
+                                    if item.isSelected {
+                                        Text("• \(item.name)")
+                                    }
+                                    if !item.notes.isEmpty {
+                                        Text("  Notes: \(item.notes)")
+                                    }
+                                }
+                            }
                         }
-                        
-                        if item.type == .textfield && !item.notes.isEmpty {
-                            Text(item.name)
-                                .font(.subheadline)
-                                .foregroundColor(.gray)
-                            Text(item.notes)
-                                .padding()
-                                .border(Color.gray)
-                                .frame(maxHeight: 100)
-                        }
+                        .padding(.bottom, 10)
                     }
-                    .padding(.bottom)
                 }
             }
-            
+
             HStack {
                 Button("Copy") {
                     copyTextToClipboard()
                 }
                 .padding()
-                
+                .background(Color.blue)
+                .foregroundColor(.white)
+                .cornerRadius(8)
+
                 Button("Save") {
                     saveAsPDF()
                     showSaveConfirmation = true
                 }
                 .padding()
-                
+                .background(Color.green)
+                .foregroundColor(.white)
+                .cornerRadius(8)
+
                 Button("Cancel") {
                     showConfirmationView = false // Close the ConfirmationView
                 }
                 .padding()
+                .background(Color.red)
+                .foregroundColor(.white)
+                .cornerRadius(8)
                 .alert(isPresented: $showSaveConfirmation) {
                     Alert(title: Text("Saved"), message: Text("PDF saved to your Documents folder."), dismissButton: .default(Text("OK")))
                 }
             }
-            
+
             Spacer()
         }
         .padding()
     }
-    
+
     func copyTextToClipboard() {
         let pasteboard = NSPasteboard.general
         var summaryText = ""
-        for item in selectedItems {
-            summaryText += "• \(item.name)\n"
-            if !item.notes.isEmpty {
-                summaryText += "Notes:\n\(item.notes)\n\n"
+
+        for subcategory in subcategories {
+            // Filter to only include selected items or those with notes
+            let itemsInSubcategory = subcategory.items.filter { $0.isSelected || !$0.notes.isEmpty }
+            if !itemsInSubcategory.isEmpty {
+                summaryText += "\(subcategory.name):\n" // Add subcategory name
+                for item in itemsInSubcategory {
+                    summaryText += "• \(item.name)\n"
+                    if !item.notes.isEmpty {
+                        summaryText += "  Notes: \(item.notes)\n"
+                    }
+                }
+                summaryText += "\n" // Add spacing between subcategories
             }
         }
+
         pasteboard.clearContents()
         pasteboard.setString(summaryText, forType: .string)
+        print("Copied to clipboard:\n\(summaryText)")
     }
-    
-    func saveAsPDF() {
-        // PDF generation code
-    }
-}
 
-struct ConfirmationView_Previews: PreviewProvider {
-    static var previews: some View {
-        ConfirmationView(
-            selectedItems: .constant([
-                ChecklistItem(name: "Anxiety", isSelected: true, type: .checkbox),
-                ChecklistItem(name: "Write about emotions", notes: "Feeling anxious.", type: .textfield)
-            ]),
-            showConfirmationView: .constant(true)
-        )
+    func saveAsPDF() {
+        // Add PDF generation logic here
     }
 }
