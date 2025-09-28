@@ -38,6 +38,7 @@ struct CategoryOneView: View {
                                             Text(item.name)
                                                 .font(.subheadline)
                                             TextEditor(text: $item.notes)
+                                                .font(.system(size: 18))
                                                 .frame(height: 60) // Adjust height for smaller text editors
                                                 .border(Color.gray)
                                         }

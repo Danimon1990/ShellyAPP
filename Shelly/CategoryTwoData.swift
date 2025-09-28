@@ -8,7 +8,7 @@
 import Foundation
 
 let categoryTwoSubcategoriesData: [Subcategory] = [
-    Subcategory(name: "Problems/Symptoms:", items: [
+    Subcategory(name: "Problems/Symptoms", items: [
         ChecklistItem(name: "Alcohol Use", type: .checkbox),
         ChecklistItem(name: "Appetite (increased)", type: .checkbox),
         ChecklistItem(name: "Attention", type: .checkbox),
@@ -112,7 +112,7 @@ let categoryTwoSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Unstable living situation", type: .checkbox),
         ChecklistItem(name: "Other", type: .textfield)
     ]),
-    Subcategory(name: "Frequency of Treatment:", items: [
+    Subcategory(name: "Frequency of Treatment", items: [
         
         ChecklistItem(name: "Weekly", type: .checkbox),
         ChecklistItem(name: "2x/week", type: .checkbox),
@@ -120,7 +120,7 @@ let categoryTwoSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Monthly", type: .checkbox),
         ChecklistItem(name: "Other", type: .textfield)
     ]),
-    Subcategory(name: "Modality of Treatment:", items: [
+    Subcategory(name: "Modality of Treatment", items: [
         
         ChecklistItem(name: "Individual therapy", type: .checkbox),
         ChecklistItem(name: "Couples therapy", type: .checkbox),
@@ -128,7 +128,7 @@ let categoryTwoSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Group therapy", type: .checkbox),
         ChecklistItem(name: "Other", type: .textfield)
     ]),
-    Subcategory(name: "Therapeutic interventions based on:", items: [
+    Subcategory(name: "Therapeutic interventions based on", items: [
         
         ChecklistItem(name: "Acceptance and Commitment Therapy (ACT)", type: .checkbox),
         ChecklistItem(name: "Biofeedback", type: .checkbox),
@@ -143,7 +143,7 @@ let categoryTwoSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Solution-Focused Brief Therapy", type: .checkbox),
         ChecklistItem(name: "Somatic therapy", type: .checkbox)
     ]),
-    Subcategory(name: "Other treatment interventions:", items: [
+    Subcategory(name: "Other treatment interventions", items: [
         
         ChecklistItem(name: "Art projects", type: .checkbox),
         ChecklistItem(name: "Creative expression", type: .checkbox),
@@ -156,7 +156,7 @@ let categoryTwoSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Psychoeducation", type: .checkbox),
         ChecklistItem(name: "Role play", type: .checkbox)
     ]),
-    Subcategory(name: "Practice and teach skills for:", items: [
+    Subcategory(name: "Practice and teach skills for", items: [
         
         ChecklistItem(name: "Autonomic regulation", type: .checkbox),
         ChecklistItem(name: "Anger management", type: .checkbox),
@@ -187,7 +187,7 @@ let categoryTwoSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Sleep hygiene/routine", type: .checkbox),
         ChecklistItem(name: "Stress management", type: .checkbox)
     ]),
-    Subcategory(name: "Expected time to achieve goals or next review of treatment plan:", items: [
+    Subcategory(name: "Expected time to achieve goals or next review of treatment plan", items: [
         ChecklistItem(name: "3 months", type: .checkbox),
         ChecklistItem(name: "6 months", type: .checkbox),
         ChecklistItem(name: "9 months", type: .checkbox),
@@ -209,7 +209,7 @@ let categoryTwoSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Session Takeaways:", type: .textfield),
         ChecklistItem(name: "In Session Notes:", type: .textfield)
     ]),
-    Subcategory(name: "Plan:", items: [
+    Subcategory(name: "Plan", items: [
         ChecklistItem(name: "Continue with regularly scheduled session time.", type: .checkbox),
         ChecklistItem(name: "Next session scheduled for:", type: .textfield),
         ChecklistItem(name: "Client will practice skills from today’s session.", type: .checkbox),

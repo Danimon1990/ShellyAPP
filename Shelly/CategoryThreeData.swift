@@ -26,9 +26,7 @@ let categoryThreeSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Reason for starting therapy", type: .textfield),
         ChecklistItem(name: "Goals you want to accomplish in therapy", type: .textfield),
         ChecklistItem(name: "How do you currently cope with stress?", type: .textfield),
-        ChecklistItem(name: "Religious or spiritual practices", type: .textfield),
-        ChecklistItem(name: "Emergency Contact Name:", type: .textfield),
-        ChecklistItem(name: "Emergency Contact Number:", type: .textfield)
+        ChecklistItem(name: "Religious or spiritual practices", type: .textfield)
     ]),
     Subcategory(name: "Current Living Situation", items: [
         ChecklistItem(name: "Who currently lives in your home (names and relationship)?", type: .textfield),
@@ -43,7 +41,7 @@ let categoryThreeSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Please describe your closest family relationships", type: .textfield),
         ChecklistItem(name: "Please describe any family relationships that are distant or in conflict", type: .textfield)
     ]),
-    Subcategory(name: "Family mental health history", items: [
+    Subcategory(name: "Family Mental Health History", items: [
         ChecklistItem(name: "ADHD", type: .checkbox),
         ChecklistItem(name: "Alcohol abuse", type: .checkbox),
         ChecklistItem(name: "Anxiety", type: .checkbox),
@@ -59,7 +57,7 @@ let categoryThreeSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Completed suicide", type: .checkbox),
         ChecklistItem(name: "Other", type: .textfield),
         ]),
-    Subcategory(name: "history of trauma experienced by your family or origin:", items: [
+    Subcategory(name: "History of Trauma Experienced by Your Family Or Origin", items: [
         ChecklistItem(name: "Community violence", type: .checkbox),
         ChecklistItem(name: "Alcohol abuse", type: .checkbox),
         ChecklistItem(name: "Death of a close family member", type: .checkbox),
@@ -84,11 +82,12 @@ let categoryThreeSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Other", type: .textfield)
         ]),
     Subcategory(name: "Mental Health Treatment History", items: [
-        ChecklistItem(name: "Have you been in therapy before? ", type: .checkbox),
+        ChecklistItem(name: "Yes, I Have been in therapy before", type: .checkbox),
+        ChecklistItem(name: "No, I Have not been in therapy before", type: .checkbox),
         ChecklistItem(name: "Reasons for previous therapy:", type: .textfield),
         ChecklistItem(name: "What did you like or dislike about your previous experience in therapy?", type: .textfield)
     ]),
-    Subcategory(name: "personal history of trauma:", items: [
+    Subcategory(name: "Personal history of trauma:", items: [
         ChecklistItem(name: "Bullying", type: .checkbox),
         ChecklistItem(name: "Child abuse or neglect", type: .checkbox),
         ChecklistItem(name: "Community violence", type: .checkbox),
@@ -199,14 +198,15 @@ let categoryThreeSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Weekly", type: .checkbox),
         ChecklistItem(name: "Monthly", type: .checkbox)
         ]),
-    Subcategory(name: "Concerns or goals related to substance use", items: [
-        ChecklistItem(name: "Describe", type: .textfield),
-        ChecklistItem(name: "currently in a substance use program or support group:", type: .textfield)
+    Subcategory(name: "Concerns or goals", items: [
+        ChecklistItem(name: "related to substance use", type: .textfield)
         ]),
     Subcategory(name: "Legal History", items: [
         ChecklistItem(name: "Currently involved with any court proceedings:", type: .textfield),
-        ChecklistItem(name: "Have you ever been arrested?", type: .checkbox),
-        ChecklistItem(name: "Have you ever been convicted of a misdemeanor or felony?", type: .checkbox),
+        ChecklistItem(name: "Yes, I have been arrested", type: .checkbox),
+        ChecklistItem(name: "No, I have not had previous arrests", type: .checkbox),
+        ChecklistItem(name: "Yes, I Have been convicted of a misdemeanor or felony", type: .checkbox),
+        ChecklistItem(name: "No, I do not have any previous misdemeanor or felony convictions", type: .checkbox),
         ChecklistItem(name: "If yes to either above, please describe charges and outcome:", type: .textfield),
         ChecklistItem(name: "Do you currently have an assigned probation officer and/or social worker for any reason?", type: .textfield),
         ChecklistItem(name: "Reason for working with probation officer or social worker:", type: .textfield),

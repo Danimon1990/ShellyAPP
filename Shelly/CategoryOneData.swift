@@ -12,6 +12,11 @@ let categoryOneSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Telephone", type: .checkbox),
         ChecklistItem(name: "Other:", type: .textfield)
     ]),
+    Subcategory(name: "Verified Client Location for Telehealth:", items: [
+        ChecklistItem(name: "Home (address on file)", type: .textfield),
+        ChecklistItem(name: "Work (address on file)", type: .textfield),
+        ChecklistItem(name: "Other:", type: .textfield)
+    ]),
     Subcategory(name: "Topics/Themes of Session", items: [
         ChecklistItem(name: "Attention/Concentration", type: .checkbox),
         ChecklistItem(name: "Childhood experiences", type: .checkbox),
@@ -50,13 +55,13 @@ let categoryOneSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Work", type: .checkbox),
         ChecklistItem(name: "Other", type: .textfield)
     ]),
-    Subcategory(name: "Assessment of symptoms", items: [
+    Subcategory(name: "Assessment of Symptoms", items: [
         ChecklistItem(name: "Increased", type: .checkbox),
         ChecklistItem(name: "Maintained", type: .checkbox),
         ChecklistItem(name: "Improved", type: .checkbox)
     ]),
     
-    Subcategory(name: "Presentation during session (mood, affect, behavior)", items: [
+    Subcategory(name: "Presentation During Session (mood, affect, behavior)", items: [
         ChecklistItem(name: "Contemplative", type: .checkbox),
         ChecklistItem(name: "Dissociated", type: .checkbox),
         ChecklistItem(name: "Distracted", type: .checkbox),
@@ -83,7 +88,7 @@ let categoryOneSubcategoriesData: [Subcategory] = [
         ChecklistItem(name: "Yelling/shouting", type: .checkbox),
         ChecklistItem(name: "Other", type: .textfield)
     ]),
-    Subcategory(name: "Feelings expressed by client during session", items: [
+    Subcategory(name: "Feelings Expressed by Client during session", items: [
         ChecklistItem(name: "Angry", type: .checkbox),
         ChecklistItem(name: "Anxious", type: .checkbox),
         ChecklistItem(name: "Burnout", type: .checkbox),

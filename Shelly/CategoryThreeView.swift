@@ -1,10 +1,3 @@
-//
-//  CategoryThreeView.swift
-//  Shelly
-//
-//  Created by Daniel Moreno on 12/3/24.
-//
-
 import SwiftUI
 
 struct CategoryThreeView: View {
@@ -25,7 +18,23 @@ struct CategoryThreeView: View {
                             .fontWeight(.bold)
                             .padding(.vertical, 5)
 
-                        if isTwoColumns {
+                        if subcategory.name == "Contact Information" { // Apply horizontal layout for specific subcategory
+                            // Define a grid with two rows for better spacing
+                            LazyHGrid(rows: [GridItem(.flexible()), GridItem(.flexible())], spacing: 20) {
+                                ForEach($subcategory.items) { $item in
+                                    VStack(alignment: .leading, spacing: 5) {
+                                        Text(item.name)
+                                            .font(.subheadline)
+                                            .bold()
+                                        TextField("", text: $item.notes)
+                                            .font(.system(size: 18)) // Larger font for accessibility
+                                            .frame(height: 40) // Standard height
+                                            .textFieldStyle(RoundedBorderTextFieldStyle())
+                                    }
+                                    .frame(maxWidth: 200) // Adjust width for each field
+                                }
+                            }
+                        } else if isTwoColumns {
                             // Two-column layout using LazyVGrid
                             LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)], spacing: 20) {
                                 ForEach($subcategory.items) { $item in
@@ -39,6 +48,7 @@ struct CategoryThreeView: View {
                                             Text(item.name)
                                                 .font(.subheadline)
                                             TextEditor(text: $item.notes)
+                                                .font(.system(size: 18))
                                                 .frame(height: 60) // Adjust height for smaller text editors
                                                 .border(Color.gray)
                                         }
@@ -59,6 +69,7 @@ struct CategoryThreeView: View {
                                         Text(item.name)
                                             .font(.subheadline)
                                         TextEditor(text: $item.notes)
+                                            .font(.system(size: 18))
                                             .frame(height: 100)
                                             .border(Color.gray)
                                             .padding(.bottom)
